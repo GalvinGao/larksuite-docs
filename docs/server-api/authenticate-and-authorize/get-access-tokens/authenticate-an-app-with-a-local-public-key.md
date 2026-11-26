@@ -9,7 +9,7 @@ breadcrumb:
 - Get Access Tokens
 - Authenticate an App with a Local Public Key
 document_type: GuideDocumentType
-updated_at: 2026-11-25T12:15:36Z
+updated_at: 2026-11-25T14:06:46Z
 source_url: https://open.larksuite.com/document/uAjLw4CM/ukTMukTMukTM/authentication-management/access-token/authenticate-an-app-with-a-local-public-key-using-lark-cli
 ---
 
@@ -61,8 +61,9 @@ lark-cli config init --app-id <APP_ID> --private-key-jwt
 ### 完成配置
 
 1. 打开终端展示的链接或扫描二维码，在浏览器中创建或选择已有应用，并完成授权。
-![image 1.png](//sf16-sg.larksuitecdn.com/obj/open-platform-opendoc-sg/30a2d621cd7ab2c93331b7dcd501a1fa_G7wmWD1IHu.png?height=1916&lazyload=true&maxWidth=500&width=3840)
-![download.png](//sf16-sg.larksuitecdn.com/obj/open-platform-opendoc-sg/e059948e177aaaa3b1244247d753e8ff_cqKXfPsr9O.png?height=1916&lazyload=true&maxWidth=500&width=3840)
+
+![UnEqbGXmToiExzxenq2cxaQCnlg.png](//sf16-sg.larksuitecdn.com/obj/open-platform-opendoc-sg/3567014793f2b517cfa0e3e5f987732c_0rfVOFJohG.png?height=1916&lazyload=true&maxWidth=500&width=3456)
+![IwTabsn2JooKu2xFknZcf2pinXf.png](//sf16-sg.larksuitecdn.com/obj/open-platform-opendoc-sg/0e155f0910d294fd9dbc56a48609a080_KXRQit1XDW.png?height=1916&lazyload=true&maxWidth=500&width=3456)
 
 2. 返回终端，等待Lark CLI 完成配置。
 
@@ -166,12 +167,12 @@ Lark CLI 自动配置时生成 `ES256`（ECDSA P\-256）密钥对。
 
 1. **公钥数量已达上限**
 
-![image.png](//sf16-sg.larksuitecdn.com/obj/open-platform-opendoc-sg/56b87b86993722d1e967d7eb405ca128_4Yzk9hNDTC.png?height=709&lazyload=true&maxWidth=500&width=1280)
+![Feishu Docs - Image.png](//sf16-sg.larksuitecdn.com/obj/open-platform-opendoc-sg/19ec343dcb9dbcdf7341f2627fc53367_nG2Af1B9Ul.png?height=1916&lazyload=true&maxWidth=500&width=3840)
 ![image 2.png](//sf16-sg.larksuitecdn.com/obj/open-platform-opendoc-sg/056a204e84c3f7f07e48377cf0aac537_VGYWwKTqTB.png?height=288&lazyload=true&maxWidth=500&width=1696)
 
 2. **当前应用已关联企业无密钥认证，不再允许应用方发起公钥认证更新**
 
-![image 4.png](//sf16-sg.larksuitecdn.com/obj/open-platform-opendoc-sg/7a12b4530386abde744aaebab134c9c8_U7hEbRhzzW.png?height=1910&lazyload=true&maxWidth=500&width=3832)
+![Error message.png](//sf16-sg.larksuitecdn.com/obj/open-platform-opendoc-sg/4ad0b523570322e978cfaf534c6a6670_vGSGl8SuhZ.png?height=709&lazyload=true&maxWidth=500&width=1280)
 ![image 3.png](//sf16-sg.larksuitecdn.com/obj/open-platform-opendoc-sg/9a8b2d86ab40e9ae372d1a68d2a7e6b6_67CJjJ2uzX.png?height=280&lazyload=true&maxWidth=500&width=1698)
 
 
