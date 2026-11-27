@@ -9,18 +9,18 @@ breadcrumb:
 - Get Access Tokens
 - Authenticate an App with a Local Public Key
 document_type: GuideDocumentType
-updated_at: 2026-11-25T14:06:46Z
+updated_at: 2026-11-27T04:11:51Z
 source_url: https://open.larksuite.com/document/uAjLw4CM/ukTMukTMukTM/authentication-management/access-token/authenticate-an-app-with-a-local-public-key-using-lark-cli
 ---
 
 # 使用本地公钥完成应用认证
-> 本文仅介绍由应用本地私钥签名、Lark保存公钥的认证方式。如需由外部 Issuer 签发 Client Assertion，请参考[管理员设置应用认证方式](https://www.feishu.cn/hc/zh-CN/articles/625302477812?from=in-app-management)。
+> 本文仅介绍由应用本地私钥签名、Lark 保存公钥的认证方式。如需由外部 Issuer 签发 Client Assertion，请参考[管理员设置应用认证方式](https://www.larksuite.com/hc/zh-CN/articles/138592711678?from=in-app-management)。
 
-本地公钥认证使用非对称密钥验证应用身份。该认证流程向Lark提交公钥和使用私钥签名的 Client Assertion，无需提交私钥。Lark CLI 自动生成的私钥由 CLI 在本地管理；自行接入的应用由开发者负责保管私钥。
+本地公钥认证使用非对称密钥验证应用身份。该认证流程向 Lark 提交公钥和使用私钥签名的 Client Assertion，无需提交私钥。Lark CLI 自动生成的私钥由 CLI 在本地管理；自行接入的应用由开发者负责保管私钥。
 
 # 功能简介
 
-应用使用本地私钥对 Client Assertion 进行签名，Lark根据已登记的公钥验证签名。该方式适用于希望在获取访问凭证时，使用本地私钥签名的 Client Assertion 代替 App Secret 完成应用身份认证的场景。
+应用使用本地私钥对 Client Assertion 进行签名，Lark 根据已登记的公钥验证签名。该方式适用于希望在获取访问凭证时，使用本地私钥签名的 Client Assertion 代替 App Secret 完成应用身份认证的场景。
 
 # 使用前须知
 
@@ -28,26 +28,26 @@ source_url: https://open.larksuite.com/document/uAjLw4CM/ukTMukTMukTM/authentica
 
 - 同一公钥不能重复添加。系统按照 RFC 7638，对公钥 JWK 的必需字段进行规范化后计算 SHA\-256 摘要，并将摘要的无填充 Base64URL 编码作为公钥指纹，用于验签时定位公钥。
 
-- 私钥不得上传至Lark，也不要写入代码仓库、日志或共享文档。
+- 私钥不得上传至 Lark，也不要写入代码仓库、日志或共享文档。
 
 # 配置方式
 
-你可以选择以下任一方式。推荐使用Lark CLI 自动配置，以降低私钥误传和配置错误的风险。
+你可以选择以下任一方式。推荐使用 Lark CLI 自动配置，以降低私钥误传和配置错误的风险。
 
-## 方式一：通过Lark CLI 自动配置
+## 方式一：通过 Lark CLI 自动配置
 
-**适用场景：** 使用Lark CLI 创建新应用，或为已有应用启用本地公钥认证。
+**适用场景：** 使用 Lark CLI 创建新应用，或为已有应用启用本地公钥认证。
 
 **版本要求**：Lark CLI 最低支持版本 v1\.0\.101。
 
-使用以下命令前，请确认已安装支持 `--private-key-jwt` 参数的Lark CLI。可运行 `lark-cli --version` 查看当前版本。
+使用以下命令前，请确认已安装支持 `--private-key-jwt` 参数的 Lark CLI。可运行 `lark-cli --version` 查看当前版本。
 
 ### 创建新应用
 
-在终端运行以下命令，创建新应用并登记由Lark CLI 生成的公钥：
+在终端运行以下命令，创建新应用并登记由 Lark CLI 生成的公钥：
 
 ```bash
-lark-cli config init --new --private-key-jwt --brand feishu
+lark-cli config init --new --private-key-jwt --brand lark
 ```
 
 ### 为已有应用添加密钥对
@@ -65,7 +65,7 @@ lark-cli config init --app-id <APP_ID> --private-key-jwt
 ![UnEqbGXmToiExzxenq2cxaQCnlg.png](//sf16-sg.larksuitecdn.com/obj/open-platform-opendoc-sg/3567014793f2b517cfa0e3e5f987732c_0rfVOFJohG.png?height=1916&lazyload=true&maxWidth=500&width=3456)
 ![IwTabsn2JooKu2xFknZcf2pinXf.png](//sf16-sg.larksuitecdn.com/obj/open-platform-opendoc-sg/0e155f0910d294fd9dbc56a48609a080_KXRQit1XDW.png?height=1916&lazyload=true&maxWidth=500&width=3456)
 
-2. 返回终端，等待Lark CLI 完成配置。
+2. 返回终端，等待 Lark CLI 完成配置。
 
 Lark CLI 会在本地生成 ES256（ECDSA P\-256）密钥对，并优先使用操作系统的安全密钥存储。私钥仅保留在本地，不会上传或显示在命令输出中。
 
@@ -105,11 +105,11 @@ Lark CLI 会在本地生成 ES256（ECDSA P\-256）密钥对，并优先使用�
       -out public.pem
     ```
 
-2. 登录Lark开放平台，在[开发者后台](https://open.larksuite.com/app)选择目标应用，在 **凭证与基础信息** 页面的公钥管理区域单击 **添加公钥**。
+2. 登录 Lark 开放平台，在[开发者后台](https://open.larksuite.com/app)选择目标应用，在**凭证与基础信息**页面的公钥管理区域单击**添加公钥**。
 
 3. 填写公钥名称，选择粘贴 PEM 格式的公钥内容或直接上传公钥文件，然后保存。系统校验通过后会生成对应的公钥指纹。
 
-4. 如需让Lark CLI 使用这把私钥，运行：
+4. 如需让 Lark CLI 使用这把私钥，运行：
 
     ```bash
     lark-cli config init \
@@ -144,7 +144,7 @@ Lark CLI 自动配置时生成 `ES256`（ECDSA P\-256）密钥对。
     }
     ```
 
-- Client Assertion 的 `iss` 和 `sub` 必须为应用的 Client ID。`aud` 为 `accounts.feishu.cn`。同时必须包含有效的 `iat` 和 `exp`，两者均为 Unix 时间戳（单位为秒），分别表示签发时间和过期时间，且 `exp` 必须晚于 `iat`。
+- Client Assertion 的 `iss` 和 `sub` 必须为应用的 Client ID。`aud` 为 `accounts.larksuite.com`。同时必须包含有效的 `iat` 和 `exp`，两者均为 Unix 时间戳（单位为秒），分别表示签发时间和过期时间，且 `exp` 必须晚于 `iat`。
 
     以下为Lark应用示例，仅用于说明格式：
 
@@ -152,7 +152,7 @@ Lark CLI 自动配置时生成 `ES256`（ECDSA P\-256）密钥对。
     {
       "iss": "<CLIENT_ID>",
       "sub": "<CLIENT_ID>",
-      "aud": "accounts.feishu.cn",
+      "aud": "accounts.larksuite.com",
       "iat": 1700000000,
       "exp": 1700000300
     }
